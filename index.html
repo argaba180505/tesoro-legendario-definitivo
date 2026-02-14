@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>El Tesoro Legendario</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #1a0033, #000);
+    font-family: 'Trebuchet MS', sans-serif;
+    color: gold;
+    text-align: center;
+}
+
+/* Fondo animado estrellas */
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: url("https://www.transparenttextures.com/patterns/stardust.png");
+    animation: estrellas 60s linear infinite;
+    opacity: 0.4;
+}
+
+@keyframes estrellas {
+    from { transform: translate(0,0); }
+    to { transform: translate(-500px,-500px); }
+}
+
+.contenedor {
+    max-width: 900px;
+}
+
+h1 {
+    font-size: 3em;
+    text-shadow: 0 0 20px gold, 0 0 40px orange;
+    animation: pulso 2s infinite alternate;
+}
+
+@keyframes pulso {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+#contador {
+    font-size: 4em;
+    margin-top: 20px;
+}
+
+#cofre {
+    font-size: 6em;
+    margin-top: 30px;
+    opacity: 0;
+    transition: opacity 2s ease, transform 2s ease;
+}
+
+.abierto {
+    opacity: 1 !important;
+    transform: scale(1.3);
+}
+
+.final {
+    font-size: 2em;
+    margin-top: 20px;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+    <h1>🌟 HAS DESCUBIERTO EL TESORO LEGENDARIO 🌟<br>
+    Cierra los ojos 10 segundos…</h1>
+    <div id="contador">10</div>
+    <div id="cofre">🧰</div>
+    <div class="final" id="mensajeFinal">
+        ✨ Ahora mira detrás de ti… El verdadero tesoro estaba más cerca de lo que creías ✨
+    </div>
+</div>
+
+<audio id="sonido">
+    <source src="https://www.soundjay.com/misc/sounds/magic-chime-02.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let tiempo = 10;
+const contador = document.getElementById("contador");
+const cofre = document.getElementById("cofre");
+const mensajeFinal = document.getElementById("mensajeFinal");
+const sonido = document.getElementById("sonido");
+
+const intervalo = setInterval(() => {
+    tiempo--;
+    contador.textContent = tiempo;
+
+    if (tiempo <= 0) {
+        clearInterval(intervalo);
+        contador.textContent = "✨ EL TESORO SE REVELA ✨";
+        
+        setTimeout(() => {
+            cofre.classList.add("abierto");
+            cofre.textContent = "💎✨";
+            sonido.play();
+            mensajeFinal.style.opacity = "1";
+            lluviaDeOro();
+        }, 1000);
+    }
+}, 1000);
+
+function lluviaDeOro() {
+    for (let i = 0; i < 100; i++) {
+        const particula = document.createElement("div");
+        particula.textContent = "✨";
+        particula.style.position = "absolute";
+        particula.style.left = Math.random() * 100 + "vw";
+        particula.style.top = "-10px";
+        particula.style.fontSize = Math.random() * 20 + 10 + "px";
+        particula.style.animation = "caer 3s linear forwards";
+        document.body.appendChild(particula);
+
+        setTimeout(() => particula.remove(), 3000);
+    }
+}
+
+const style = document.createElement("style");
+style.innerHTML = `
+@keyframes caer {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
